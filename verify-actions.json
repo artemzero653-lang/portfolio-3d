@@ -1,0 +1,8 @@
+[
+  {"type":"click","selector":".case"},
+  {"type":"assert","selector":"#modal","property":"class","equals":"modal open"},
+  {"type":"click","selector":"#mNext"},
+  {"type":"assert","selector":"#mCount","property":"text","equals":"02 / 12"},
+  {"type":"key","key":"Escape"},
+  {"type":"assert","selector":"#modal","property":"class","equals":"modal"}
+]

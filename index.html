@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Артём Воробьёв — 3D-карточки для Wildberries и Ozon</title>
+<meta name="description" content="Портфолио и резюме Артёма Воробьёва: 3D-карточки товаров для Wildberries и Ozon — 6 кейсов, 12 слайдов в 4K, инфографика, A/B-гипотезы и ИИ-визуал.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Артём Воробьёв · 3D-карточки">
+<meta property="og:title" content="Артём Воробьёв — 3D-карточки для Wildberries и Ozon">
+<meta property="og:description" content="Портфолио и резюме: 6 3D-кейсов, 12 слайдов 4K, инфографика и A/B-гипотезы. Готов к удалённой работе.">
+<meta property="og:image" content="https://artemzero653-lang.github.io/portfolio-3d/assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C6FF3D'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='%230C1400'%3E%D0%90%D0%92%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --bg:#09060F; --surface:#120D1E; --ink:#F3EFE6; --muted:#A69BB9; --line:rgba(255,255,255,.10);
+    --accent:#C6FF3D; --accent-ink:#0C1400; --violet:#7C5CFF;
+    --ease:cubic-bezier(.16,1,.3,1);
+    --step--1:clamp(.72rem,.7rem + .1vw,.8rem);
+    --step-0:clamp(1rem,.95rem + .22vw,1.12rem);
+    --step-1:clamp(1.2rem,1.08rem + .5vw,1.45rem);
+    --step-2:clamp(1.6rem,1.3rem + 1.3vw,2.3rem);
+    --step-3:clamp(2.1rem,1.55rem + 2.7vw,3.5rem);
+    --step-4:clamp(2.6rem,1.8rem + 4.4vw,5.2rem);
+    --s1:.5rem; --s2:1rem; --s3:1.5rem; --s4:2.5rem; --s5:4rem;
+    --sec:clamp(96px,12vh,160px);
+    --wrap:min(100% - 2*clamp(1rem,4vw,3rem),1280px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;color-scheme:dark}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:var(--step-0);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  .mono{font-family:Consolas,"Cascadia Mono","Courier New",monospace;letter-spacing:.09em;text-transform:uppercase}
+  .wrap{width:var(--wrap);margin-inline:auto}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* фон-аура */
+  .bg-aura{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(620px 620px at 86% 6%,rgba(124,92,255,.26),transparent 62%),
+               radial-gradient(700px 700px at 2% 44%,rgba(198,255,61,.08),transparent 60%),
+               radial-gradient(720px 720px at 62% 98%,rgba(255,45,135,.13),transparent 62%);
+    animation:aura 20s ease-in-out infinite alternate}
+  @keyframes aura{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2%,2%,0) scale(1.06)}}
+
+  /* прогресс скролла */
+  .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:60}
+  .progress i{display:block;width:100%;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+
+  /* шапка */
+  .top{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+  .top.scrolled{background:rgba(9,6,15,.82);backdrop-filter:blur(12px);border-color:var(--line)}
+  .top-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand-mark{width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;letter-spacing:.02em;box-shadow:0 10px 24px rgba(198,255,61,.25)}
+  .brand-txt b{display:block;font-weight:600;font-size:.95rem;letter-spacing:-.01em;line-height:1.2}
+  .brand-txt i{display:block;font-style:normal;font-size:.68rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+  .nav{display:flex;gap:28px}
+  .nav a{text-decoration:none;font-size:.9rem;color:var(--muted);transition:color .25s}
+  .nav a:hover{color:var(--ink)}
+
+  /* кнопки */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.8rem 1.5rem;border-radius:999px;border:1px solid transparent;font:inherit;font-weight:600;font-size:.93rem;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s}
+  .btn-lime{background:var(--accent);color:var(--accent-ink)}
+  .btn-lime:hover{transform:translateY(-2px);background:color-mix(in oklab,var(--accent) 88%,var(--ink))}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  .top-cta{min-height:44px;padding:.55rem 1.15rem;font-size:.82rem}
+
+  /* hero */
+  .hero{position:relative;z-index:1;padding-top:calc(72px + clamp(48px,9vh,110px))}
+  .kicker{display:flex;align-items:center;gap:10px;font-size:var(--step--1);color:var(--accent)}
+  .kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px rgba(198,255,61,.8)}
+  .hero h1{font-size:var(--step-4);font-weight:600;line-height:.98;letter-spacing:-.03em;margin-top:18px;text-wrap:balance}
+  .hero h1 .t3d{display:inline-block;color:var(--accent);transform:rotate(-1.2deg);
+    text-shadow:0 2px 0 rgba(198,255,61,.55),0 4px 0 rgba(198,255,61,.40),0 6px 0 rgba(198,255,61,.26),0 8px 0 rgba(198,255,61,.14),0 20px 30px rgba(0,0,0,.55)}
+  .hero-sub{margin-top:24px;max-width:56ch;color:var(--muted)}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px;max-width:820px}
+  .fact{border-top:1px solid var(--line);padding-top:14px}
+  .fact b{display:block;font-size:clamp(1.5rem,1.2rem + 1vw,2.1rem);font-weight:500;letter-spacing:-.02em;line-height:1;color:var(--ink)}
+  .fact span{display:block;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+
+  /* 3D-карусель */
+  .ring-wrap{margin-top:clamp(40px,7vh,80px)}
+  .ring-stage{position:relative;width:100%;height:420px;perspective:1600px;perspective-origin:50% 46%;cursor:grab;touch-action:pan-y;user-select:none;overflow:hidden;border-radius:24px}
+  .ring-stage.grab{cursor:grabbing}
+  .ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+  .ring-panel{position:absolute;left:0;top:0;width:var(--pw,220px);aspect-ratio:3/4;margin-left:calc(var(--pw,220px) / -2);margin-top:calc(var(--pw,220px) * 4 / 3 / -2);
+    transform:rotateY(calc(var(--i) * 60deg)) translateZ(var(--r,340px));backface-visibility:hidden;
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:0;cursor:pointer;
+    box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .ring-panel img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .ring-hint{margin-top:8px;text-align:center;font-size:.72rem;color:var(--muted)}
+  .ring-floor{position:absolute;left:50%;bottom:-10px;width:min(820px,90%);height:120px;transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(198,255,61,.16),transparent 68%);filter:blur(6px);pointer-events:none}
+</style>
+<style>
+  /* секции и заголовки */
+  section{position:relative;z-index:1;padding-top:var(--sec)}
+  .sec-head{max-width:820px}
+  .sec-title{font-size:var(--step-3);font-weight:600;line-height:1.02;letter-spacing:-.03em;margin-top:16px;text-wrap:balance}
+  .sec-title .lime{color:var(--accent)}
+  .sec-lead{margin-top:18px;max-width:58ch;color:var(--muted)}
+
+  /* работы */
+  .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+  .case{position:relative;display:flex;flex-direction:column;text-align:left;background:transparent;border:0;padding:0;cursor:pointer;color:inherit;font:inherit;border-radius:24px;transition:transform .5s var(--ease);will-change:transform}
+  .case-img{display:block;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:0 24px 60px rgba(0,0,0,.45);transition:border-color .3s,box-shadow .3s}
+  .case-img img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;transition:transform .8s var(--ease)}
+  .case:hover .case-img{border-color:rgba(198,255,61,.55);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .case:hover .case-img img{transform:scale(1.035)}
+  .case-body{display:flex;flex-direction:column;gap:8px;padding:18px 6px 0}
+  .case-meta{display:flex;align-items:center;gap:8px;font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .case-meta::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:0 0 8px}
+  .case-title{font-size:1.28rem;font-weight:500;letter-spacing:-.015em;line-height:1.22}
+  .case-desc{font-size:.9rem;line-height:1.5;color:var(--muted)}
+  .case-more{margin-top:6px;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+  .case-more::after{content:"→";transition:transform .3s var(--ease)}
+  .case:hover .case-more::after{transform:translateX(4px)}
+  .works-note{margin-top:28px;font-size:.86rem;color:var(--muted);max-width:70ch}
+
+  /* резюме */
+  .resume-card{position:relative;overflow:hidden;margin-top:44px;padding:clamp(24px,4vw,56px);border:1px solid var(--line);border-radius:28px;background:linear-gradient(160deg,var(--surface) 0%,#0D0917 100%)}
+  .resume-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px 320px at 92% -8%,rgba(124,92,255,.22),transparent 62%)}
+  .res-top{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--line)}
+  .res-name{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.5rem);font-weight:600;letter-spacing:-.02em;line-height:1.05}
+  .res-sub{margin-top:8px;color:var(--muted);font-size:.95rem}
+  .res-role{margin-top:8px;color:var(--accent);font-weight:600;font-size:.95rem}
+  .res-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);margin-top:32px}
+  .res-block + .res-block{margin-top:32px}
+  .res-h{font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .res-contacts{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .res-contacts li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:baseline;font-size:.95rem}
+  .res-contacts span{color:var(--muted);font-size:.8rem}
+  .res-contacts a{text-decoration:none;border-bottom:1px solid var(--line);transition:color .25s,border-color .25s;word-break:break-word}
+  .res-contacts a:hover{color:var(--accent);border-color:var(--accent)}
+  .res-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .res-list li{position:relative;padding-left:22px;font-size:.93rem;line-height:1.55;color:color-mix(in oklab,var(--ink) 86%,var(--muted))}
+  .res-list li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--accent);transform:rotate(45deg);border-radius:1px}
+  .edu-title{font-weight:600;font-size:1rem;line-height:1.4}
+  .edu-meta{margin-top:8px;color:var(--muted);font-size:.72rem}
+  .grades{list-style:none;margin-top:18px;border-top:1px solid var(--line)}
+  .grades li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+  .grades .g-h{font-size:.74rem;color:var(--muted)}
+  .g-mark{font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .g-mark.excellent{background:var(--accent);color:var(--accent-ink)}
+  .g-mark.good{background:rgba(124,92,255,.18);color:#CFC2FF;border:1px solid rgba(124,92,255,.42)}
+  .edu-note{margin-top:14px;color:var(--muted);font-size:.86rem;line-height:1.55}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.8rem;color:#DDD6EA;background:rgba(255,255,255,.03)}
+  .chip.hot{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+
+  /* контакты и футер */
+  .contact-box{border:1px solid var(--line);border-radius:32px;padding:clamp(28px,6vw,72px);background:radial-gradient(720px 340px at 82% 0%,rgba(198,255,61,.10),transparent 62%),linear-gradient(160deg,var(--surface),#0B0814)}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .foot{margin-top:var(--sec);border-top:1px solid var(--line);padding:40px 0 56px;position:relative;z-index:1}
+  .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+
+  /* модальное окно */
+  .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);opacity:0;transition:opacity .25s}
+  .modal[hidden]{display:none}
+  .modal.open{opacity:1}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(5,3,10,.88);backdrop-filter:blur(8px)}
+  .modal-box{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:clamp(20px,3vw,40px);width:min(1140px,100%);max-height:min(92vh,980px);transform:translateY(14px) scale(.985);transition:transform .35s var(--ease)}
+  .modal.open .modal-box{transform:none}
+  .modal-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+  .modal-stage img{max-height:min(86vh,900px);width:auto;max-width:100%;border-radius:18px;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.6)}
+  .m-arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(9,6,15,.78);color:var(--ink);font-size:1.15rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .25s,color .25s}
+  .m-arrow:hover{border-color:var(--accent);color:var(--accent)}
+  .m-arrow.prev{left:10px}
+  .m-arrow.next{right:10px}
+  .modal-x{position:fixed;top:clamp(12px,2vw,24px);right:clamp(12px,2vw,24px);z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(9,6,15,.7);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .modal-x:hover{border-color:var(--accent);color:var(--accent)}
+  .modal-info{align-self:center;display:flex;flex-direction:column;gap:12px;min-width:0}
+  .modal-count{font-size:.76rem;color:var(--accent)}
+  .modal-info h3{font-size:clamp(1.3rem,1.1rem + .8vw,1.7rem);font-weight:600;letter-spacing:-.02em;line-height:1.18}
+  .modal-info p{color:var(--muted);font-size:.93rem;line-height:1.55}
+  .m-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  .m-thumb{display:flex;flex-direction:column;gap:8px;padding:8px;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--muted);font:inherit;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;text-align:left;cursor:pointer;transition:border-color .25s}
+  .m-thumb img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+  .m-thumb[aria-pressed="true"]{border-color:var(--accent);color:var(--ink)}
+  .m-hint{font-size:.72rem;color:var(--muted)}
+  body.lock{overflow:hidden}
+
+  /* reveal */
+  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:1080px){
+    .cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:860px){
+    .nav{display:none}
+    .res-grid{grid-template-columns:1fr}
+    .modal-box{grid-template-columns:1fr;gap:18px;align-items:start;overflow:auto;max-height:92vh}
+    .modal-stage img{max-height:56vh}
+    .modal-info{padding:0 4px 12px}
+    .m-arrow.prev{left:6px}
+    .m-arrow.next{right:6px}
+  }
+  @media (max-width:640px){
+    .cases{grid-template-columns:1fr;gap:36px}
+    .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .res-contacts li{grid-template-columns:1fr;gap:2px}
+    .grades li{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
+    .grades .g-h{display:none}
+    .brand-txt i{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .js .reveal{opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-aura" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#hero" aria-label="Артём Воробьёв — на главную">
+      <span class="brand-mark" aria-hidden="true">АВ</span>
+      <span class="brand-txt"><b>Артём Воробьёв</b><i>3D-дизайн карточек</i></span>
+    </a>
+    <nav class="nav" aria-label="Разделы сайта">
+      <a href="#works">Работы</a>
+      <a href="#resume">Резюме</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn btn-lime top-cta" href="assets/resume-vorobev.docx" download="Воробьев-Артем-резюме.docx">Скачать резюме</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="hero" style="padding-top:calc(72px + clamp(48px,9vh,110px))">
+    <div class="wrap">
+      <p class="kicker mono reveal">Портфолио · 3D-визуал · Wildberries / Ozon</p>
+      <h1 class="reveal">3D-карточки,<br>которые <span class="t3d">замечают</span><br>в выдаче</h1>
+      <p class="hero-sub reveal">Меня зовут Артём Воробьёв, мне 22. Делаю главные и дополнительные слайды карточек для Wildberries и Ozon: 3D-визуал, инфографика, A/B-гипотезы и аккуратная работа с ИИ.</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-lime btn-magnet" href="#works">Смотреть 3D-работы</a>
+        <a class="btn btn-ghost btn-magnet" href="assets/resume-vorobev.docx" download="Воробьев-Артем-резюме.docx">Скачать резюме (.docx)</a>
+      </div>
+      <div class="facts reveal">
+        <div class="fact"><b>6</b><span>3D-кейсов</span></div>
+        <div class="fact"><b>12</b><span>слайдов 1620×2160</span></div>
+        <div class="fact"><b>10</b><span>концепт-кейсов всего</span></div>
+        <div class="fact"><b>340 ч</b><span>переподготовка в НГТУ</span></div>
+      </div>
+    </div>
+    <div class="wrap ring-wrap">
+      <div class="ring-stage" id="ringStage" aria-label="3D-карусель главных слайдов — нажмите на карточку, чтобы открыть кейс">
+        <div class="ring" id="ring">
+          <button class="ring-panel" type="button" style="--i:0" data-case="0" aria-label="Открыть кейс: TWS-наушники «Звук в объёме»"><img src="assets/works/earbuds-main.jpg" alt="3D-карточка Wildberries: TWS-наушники «Звук в объёме» — главный слайд" width="1620" height="2160"></button>
+          <button class="ring-panel" type="button" style="--i:1" data-case="2" aria-label="Открыть кейс: колонка «Громче жизни»"><img src="assets/works/speaker-main.jpg" alt="3D-карточка Ozon: портативная колонка «Громче жизни» — главный слайд" width="1620" height="2160"></button>
+          <button class="ring-panel" type="button" style="--i:2" data-case="3" aria-label="Открыть кейс: мини-проектор «Кино везде»"><img src="assets/works/projector-main.jpg" alt="3D-карточка Ozon: мини-проектор «Кино везде» — главный слайд" width="1620" height="2160"></button>
+          <button class="ring-panel" type="button" style="--i:3" data-case="4" aria-label="Открыть кейс: зубная щётка «Чистая улыбка»"><img src="assets/works/brush-main.jpg" alt="3D-карточка Wildberries: зубная щётка «Чистая улыбка» — главный слайд" width="1620" height="2160"></button>
+          <button class="ring-panel" type="button" style="--i:4" data-case="5" aria-label="Открыть кейс: робот-пылесос «Уборка без тебя»"><img src="assets/works/vacuum-main.jpg" alt="3D-карточка Wildberries: робот-пылесос «Уборка без тебя» — главный слайд" width="1620" height="2160"></button>
+          <button class="ring-panel" type="button" style="--i:5" data-case="1" aria-label="Открыть кейс: бутылка «Холод 24 часа»"><img src="assets/works/bottle-main.jpg" alt="3D-карточка Wildberries: бутылка «Холод 24 часа» — главный слайд" width="1620" height="2160"></button>
+        </div>
+        <div class="ring-floor" aria-hidden="true"></div>
+      </div>
+      <p class="ring-hint mono">6 кейсов · 12 слайдов 4K · потяните, чтобы вращать</p>
+    </div>
+  </section>
+
+  <section class="works" id="works">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker mono">01 — Работы · только 3D</p>
+        <h2 class="sec-title">Шесть 3D-кейсов.<br><span class="lime">Двенадцать слайдов 4K.</span></h2>
+        <p class="sec-lead">В каждом кейсе — главный слайд и слайд характеристик. Качество — 1620×2160 (4K UHD по вертикали). Нажмите на карточку, чтобы открыть оба слайда.</p>
+      </div>
+      <div class="cases">
+        <button class="case reveal" type="button" data-case="0">
+          <span class="case-img"><img src="assets/works/earbuds-main.jpg" alt="TWS-наушники «Звук в объёме» — главный слайд 3D-карточки Wildberries" width="1620" height="2160"></span>
+          <span class="case-body">
+            <span class="case-meta">Wildberries · 3D-визуал · Неон</span>
+            <span class="case-title">TWS-наушники «Звук в объёме»</span>
+            <span class="case-desc">Фиолетово-лаймовая сцена, объёмный заголовок и парящие наушники. Второй слайд — 4 фишки: ANC −40 дБ, 40 часов, быстрый заряд, IPX5.</span>
+            <span class="case-more">Открыть 2 слайда</span>
+          </span>
+        </button>
+        <button class="case reveal" type="button" data-case="1">
+          <span class="case-img"><img src="assets/works/bottle-main.jpg" alt="Бутылка «Холод 24 часа» — главный слайд 3D-карточки Wildberries" width="1620" height="2160"></span>
+          <span class="case-body">
+            <span class="case-meta">Wildberries · 3D-визуал · Свежесть</span>
+            <span class="case-title">Бутылка «Холод 24 часа»</span>
+            <span class="case-desc">Бирюзово-лаймовая свежесть, брызги и лёд. Второй слайд — 3 причины взять: 24 часа холода, 1 литр, герметичность.</span>
+            <span class="case-more">Открыть 2 слайда</span>
+          </span>
+        </button>
+        <button class="case reveal" type="button" data-case="2">
+          <span class="case-img"><img src="assets/works/speaker-main.jpg" alt="Колонка «Громче жизни» — главный слайд 3D-карточки Ozon" width="1620" height="2160"></span>
+          <span class="case-body">
+            <span class="case-meta">Ozon · 3D-визуал · Неон</span>
+            <span class="case-title">Колонка «Громче жизни»</span>
+            <span class="case-desc">Неоновая сцена с волнами звука. Второй слайд — 30 Вт, 24 часа, IPX7 и Bluetooth 5.3.</span>
+            <span class="case-more">Открыть 2 слайда</span>
+          </span>
+        </button>
+        <button class="case reveal" type="button" data-case="3">
+          <span class="case-img"><img src="assets/works/projector-main.jpg" alt="Мини-проектор «Кино везде» — главный слайд 3D-карточки Ozon" width="1620" height="2160"></span>
+          <span class="case-body">
+            <span class="case-meta">Ozon · 3D-визуал · Кино</span>
+            <span class="case-title">Мини-проектор «Кино везде»</span>
+            <span class="case-desc">Глубокий индиго и янтарный луч: «КИНО ВЕЗДЕ» и бейдж 120″. Второй слайд — 1080p, 120″, Wi-Fi, автофокус.</span>
+            <span class="case-more">Открыть 2 слайда</span>
+          </span>
+        </button>
+        <button class="case reveal" type="button" data-case="4">
+          <span class="case-img"><img src="assets/works/brush-main.jpg" alt="Зубная щётка «Чистая улыбка» — главный слайд 3D-карточки Wildberries" width="1620" height="2160"></span>
+          <span class="case-body">
+            <span class="case-meta">Wildberries · 3D-визуал · Свежесть</span>
+            <span class="case-title">Зубная щётка «Чистая улыбка»</span>
+            <span class="case-desc">Голубая сцена, коралловый акцент и пузырьки. Второй слайд — 40 000 движений/мин, 5 режимов, 30 дней, IPX7.</span>
+            <span class="case-more">Открыть 2 слайда</span>
+          </span>
+        </button>
+        <button class="case reveal" type="button" data-case="5">
+          <span class="case-img"><img src="assets/works/vacuum-main.jpg" alt="Робот-пылесос «Уборка без тебя» — главный слайд 3D-карточки Wildberries" width="1620" height="2160"></span>
+          <span class="case-body">
+            <span class="case-meta">Wildberries · 3D-визуал · Неон</span>
+            <span class="case-title">Робот-пылесос «Уборка без тебя»</span>
+            <span class="case-desc">Изумрудный неон и полноэкранный рендер. Второй слайд — 4000 Па, 120 минут, LiDAR, сухая и влажная уборка.</span>
+            <span class="case-more">Открыть 2 слайда</span>
+          </span>
+        </button>
+      </div>
+      <p class="works-note reveal">Все изображения товаров сгенерированы ИИ и проверены вручную: текст, блики, форма предмета, тени. Это концепт-кейсы — товары и бренды вымышлены, тексты на слайдах демонстрационные.</p>
+    </div>
+  </section>
+
+  <section class="resume" id="resume">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker mono">02 — Резюме</p>
+        <h2 class="sec-title">Дизайнер карточек<br><span class="lime">(маркетплейсы)</span></h2>
+        <p class="sec-lead">Готов к удалённой работе и гибкому графику. Кратко — ниже, полная версия с дипломом — в файле для скачивания.</p>
+      </div>
+      <article class="resume-card reveal" aria-label="Краткое резюме">
+        <header class="res-top">
+          <div>
+            <h3 class="res-name">Воробьев Артем Сергеевич</h3>
+            <p class="res-sub">Мужчина, 22 года · Дзержинск (Нижегородская область) · готов к удалённой работе</p>
+            <p class="res-role">Дизайнер карточек (маркетплейсы) — 60 000 – 70 000 ₽ на руки</p>
+          </div>
+          <a class="btn btn-lime btn-magnet" href="assets/resume-vorobev.docx" download="Воробьев-Артем-резюме.docx">Скачать резюме (.docx)</a>
+        </header>
+        <div class="res-grid">
+          <div>
+            <div class="res-block">
+              <h4 class="res-h">Контакты</h4>
+              <ul class="res-contacts">
+                <li><span>Телефон</span><a href="tel:+79535585504">+7 953 558-55-04</a></li>
+                <li><span>E-mail</span><a href="mailto:artemzero653@gmail.com">artemzero653@gmail.com</a></li>
+                <li><span>Telegram</span><a href="https://t.me/prosto_i99" target="_blank" rel="noopener">@prosto_i99</a></li>
+              </ul>
+            </div>
+            <div class="res-block">
+              <h4 class="res-h">Специализация — программирование и ИИ</h4>
+              <ul class="res-list">
+                <li>Работаю с ИИ-инструментами: генерация и обработка изображений, текста и кода; умею ставить задачу и доводить до результата.</li>
+                <li>Внимательно проверяю результат ИИ — текст, блики, форму предмета, тени, логику кода — и исправляю ошибки.</li>
+                <li>Применяю ИИ в дизайне карточек WB и Ozon: товары, фоны, 3D-сцены, ретушь.</li>
+                <li>Вёрстка HTML/CSS: собрал это портфолио и макеты карточек (флэт и 3D).</li>
+              </ul>
+            </div>
+            <div class="res-block">
+              <h4 class="res-h">Навыки</h4>
+              <div class="chips">
+                <span class="chip hot">3D-визуал</span>
+                <span class="chip hot">Оформление карточек WB / Ozon</span>
+                <span class="chip hot">Композиция</span>
+                <span class="chip">C++</span>
+                <span class="chip">Java</span>
+                <span class="chip">Python</span>
+                <span class="chip">Linux</span>
+                <span class="chip">Bash</span>
+                <span class="chip">HTML / CSS</span>
+                <span class="chip">Figma</span>
+                <span class="chip">Adobe Photoshop</span>
+                <span class="chip">ИИ-генерация</span>
+                <span class="chip">Типографика</span>
+                <span class="chip">Инфографика</span>
+                <span class="chip">A/B-гипотезы</span>
+              </div>
+            </div>
+            <div class="res-block">
+              <h4 class="res-h">Личные качества</h4>
+              <p style="color:var(--muted);font-size:.93rem">Коммуникабельность · целеустремлённость · высокая обучаемость · внимательность к деталям · умение работать в команде.</p>
+            </div>
+          </div>
+          <div>
+            <div class="res-block">
+              <h4 class="res-h">Обучение</h4>
+              <p class="edu-title">НГТУ им. Р.Е. Алексеева — профессиональная переподготовка «Профессиональное программирование с нуля»</p>
+              <p class="edu-meta mono">17.09.2024 — 06.05.2025 · 340 часов · диплом ПУ 004951 · Нижний Новгород</p>
+              <ul class="grades">
+                <li><span>Программирование на C++</span><span class="g-h mono">105 ч</span><span class="g-mark excellent">отлично</span></li>
+                <li><span>Скриптовые языки программирования</span><span class="g-h mono">40 ч</span><span class="g-mark excellent">отлично</span></li>
+                <li><span>Технологии и методы программирования</span><span class="g-h mono">50 ч</span><span class="g-mark excellent">отлично</span></li>
+                <li><span>Администрирование Linux</span><span class="g-h mono">61 ч</span><span class="g-mark excellent">отлично</span></li>
+                <li><span>Программирование на Java</span><span class="g-h mono">48 ч</span><span class="g-mark good">хорошо</span></li>
+                <li><span>Итоговая аттестация</span><span class="g-h mono">36 ч</span><span class="g-mark good">хорошо</span></li>
+              </ul>
+              <p class="edu-note">Право на ведение профессиональной деятельности в сфере информационных технологий и программирования. Аттестационная работа — «Разработка демонстрационного программного обеспечения на языке программирования C++».</p>
+            </div>
+            <div class="res-block">
+              <h4 class="res-h">Практика и проекты · 2025 — сейчас</h4>
+              <ul class="res-list">
+                <li>Портфолио: 10 концепт-кейсов, 26 слайдов для Wildberries и Ozon — главные и дополнительные слайды, инфографика, сценарии, характеристики.</li>
+                <li>3D-визуал: 6 кейсов, 12 слайдов 1620×2160 — наушники, бутылка, колонка, проектор, зубная щётка, робот-пылесос.</li>
+                <li>A/B-гипотезы: вариант B главного слайда для ключевых кейсов; метрика — CTR.</li>
+                <li>Композиция, типографика, цвет и иерархия: проверяю читаемость на миниатюре в выдаче.</li>
+              </ul>
+            </div>
+            <div class="res-block">
+              <h4 class="res-h">Образование</h4>
+              <p style="color:var(--muted);font-size:.93rem">Среднее общее образование — диплом 115218 0616926, 2023 г. · Родной язык: русский.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact-sec" id="contacts">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <p class="kicker mono">03 — Контакты</p>
+        <h2 class="sec-title">Давайте сделаем ваши карточки<br><span class="lime">заметнее в выдаче</span></h2>
+        <p class="sec-lead">Готов выполнить тестовое задание, пройти собеседование и приступить к работе. Отвечаю быстро.</p>
+        <div class="contact-actions">
+          <a class="btn btn-lime btn-magnet" href="https://t.me/prosto_i99" target="_blank" rel="noopener">Написать в Telegram</a>
+          <a class="btn btn-ghost btn-magnet" href="mailto:artemzero653@gmail.com">artemzero653@gmail.com</a>
+          <a class="btn btn-ghost btn-magnet" href="tel:+79535585504">+7 953 558-55-04</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 Артём Воробьёв · 3D-дизайн карточек для Wildberries и Ozon</span>
+    <span>Концепт-кейсы: товары и бренды вымышлены, изображения сгенерированы ИИ</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box" role="document">
+    <div class="modal-stage">
+      <img id="mImg" alt="">
+      <button class="m-arrow prev" id="mPrev" type="button" aria-label="Предыдущий слайд">←</button>
+      <button class="m-arrow next" id="mNext" type="button" aria-label="Следующий слайд">→</button>
+    </div>
+    <div class="modal-info">
+      <p class="modal-count mono" id="mCount">01 / 12</p>
+      <p class="case-meta" id="mMeta">Wildberries · 3D-визуал</p>
+      <h3 id="mTitle">—</h3>
+      <p id="mDesc">—</p>
+      <div class="m-thumbs">
+        <button class="m-thumb" id="mThumbMain" type="button" aria-pressed="true"><img id="mThumbMainImg" alt=""><span>Главный слайд</span></button>
+        <button class="m-thumb" id="mThumbSpecs" type="button" aria-pressed="false"><img id="mThumbSpecsImg" alt=""><span>Характеристики</span></button>
+      </div>
+      <p class="m-hint mono">← → листать · Esc закрыть</p>
+    </div>
+  </div>
+  <button class="modal-x" id="mClose" type="button" aria-label="Закрыть просмотр">×</button>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var header = document.getElementById('top');
+  var bar = document.getElementById('progressBar');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? (h.scrollTop / max) : 0) + ')';
+    header.classList.toggle('scrolled', h.scrollTop > 8);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var rev = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.08, rootMargin:'0px 0px -6% 0px'});
+    rev.forEach(function(el){ io.observe(el); });
+  } else {
+    rev.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var ring = document.getElementById('ring');
+  var stage = document.getElementById('ringStage');
+  if(ring && stage){
+    var panels = ring.querySelectorAll('.ring-panel');
+    var angle = 18, paused = false, dragging = false, startX = 0, startAngle = 0, moved = 0;
+    function sizeRing(){
+      var w = stage.clientWidth || 1000;
+      var pw = Math.max(140, Math.min(232, Math.round(w * 0.185)));
+      ring.style.setProperty('--pw', pw + 'px');
+      ring.style.setProperty('--r', (pw * 1.58) + 'px');
+      stage.style.height = Math.round(pw * 4 / 3 + 64) + 'px';
+    }
+    function paint(){ ring.style.transform = 'translateZ(calc(var(--r) * -1)) rotateY(' + angle + 'deg)'; }
+    sizeRing(); paint();
+    window.addEventListener('resize', function(){ sizeRing(); paint(); });
+    if(!reduce){
+      var raf = function(){
+        if(!paused && !dragging){ angle += 0.055; paint(); }
+        requestAnimationFrame(raf);
+      };
+      requestAnimationFrame(raf);
+    }
+    stage.addEventListener('pointerenter', function(){ paused = true; });
+    stage.addEventListener('pointerleave', function(){ paused = false; dragging = false; stage.classList.remove('grab'); });
+    stage.addEventListener('pointerdown', function(e){
+      dragging = true; moved = 0; startX = e.clientX; startAngle = angle;
+      stage.classList.add('grab');
+      if(stage.setPointerCapture){ try { stage.setPointerCapture(e.pointerId); } catch(err){} }
+    });
+    stage.addEventListener('pointermove', function(e){
+      if(!dragging) return;
+      moved = Math.max(moved, Math.abs(e.clientX - startX));
+      angle = startAngle + (e.clientX - startX) * 0.3;
+      paint();
+    });
+    function endDrag(){ dragging = false; stage.classList.remove('grab'); }
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+    panels.forEach(function(p){
+      p.addEventListener('click', function(){
+        if(moved > 8) return;
+        openModal((parseInt(p.getAttribute('data-case'), 10) || 0) * 2);
+      });
+    });
+  }
+
+  var CASES = [
+    {plat:'Wildberries', style:'3D-визуал · Неон', title:'TWS-наушники «Звук в объёме»', desc:'Фиолетово-лаймовая сцена, объёмный заголовок и парящие наушники. Фишки: ANC −40 дБ, 40 часов с кейсом, быстрый заряд, IPX5.', main:'assets/works/earbuds-main.jpg', specs:'assets/works/earbuds-specs.jpg', mainAlt:'3D-карточка Wildberries: TWS-наушники «Звук в объёме» — главный слайд', specsAlt:'3D-карточка Wildberries: что умеют наушники — слайд характеристик'},
+    {plat:'Wildberries', style:'3D-визуал · Свежесть', title:'Бутылка «Холод 24 часа»', desc:'Бирюзово-лаймовая свежесть, брызги и лёд. Три причины взять: 24 часа холода, 1 литр объёма, герметичная крышка.', main:'assets/works/bottle-main.jpg', specs:'assets/works/bottle-specs.jpg', mainAlt:'3D-карточка Wildberries: бутылка для воды «Холод 24 часа» — главный слайд', specsAlt:'3D-карточка Wildberries: 3 причины взять бутылку — слайд характеристик'},
+    {plat:'Ozon', style:'3D-визуал · Неон', title:'Колонка «Громче жизни»', desc:'Неоновая сцена с волнами звука и светящимися кольцами. Характеристики: 30 Вт, 24 часа работы, IPX7, Bluetooth 5.3.', main:'assets/works/speaker-main.jpg', specs:'assets/works/speaker-specs.jpg', mainAlt:'3D-карточка Ozon: портативная колонка «Громче жизни» — главный слайд', specsAlt:'3D-карточка Ozon: главное в цифрах о колонке — слайд характеристик'},
+    {plat:'Ozon', style:'3D-визуал · Кино', title:'Мини-проектор «Кино везде»', desc:'Глубокий индиго, янтарный луч и бейдж 120″. Характеристики: 1080p, экран 120″, Wi-Fi-трансляция, автофокус.', main:'assets/works/projector-main.jpg', specs:'assets/works/projector-specs.jpg', mainAlt:'3D-карточка Ozon: мини-проектор «Кино везде» — главный слайд', specsAlt:'3D-карточка Ozon: главное в цифрах о мини-проекторе — слайд характеристик'},
+    {plat:'Wildberries', style:'3D-визуал · Свежесть', title:'Зубная щётка «Чистая улыбка»', desc:'Голубая сцена, коралловый акцент и пузырьки. Характеристики: 40 000 движений/мин, 5 режимов, 30 дней без подзарядки, IPX7.', main:'assets/works/brush-main.jpg', specs:'assets/works/brush-specs.jpg', mainAlt:'3D-карточка Wildberries: электрическая зубная щётка «Чистая улыбка» — главный слайд', specsAlt:'3D-карточка Wildberries: что умеют — слайд характеристик зубной щётки'},
+    {plat:'Wildberries', style:'3D-визуал · Неон', title:'Робот-пылесос «Уборка без тебя»', desc:'Изумрудный неон, неоновое кольцо и полноэкранный 3D-рендер. Характеристики: 4000 Па, 120 минут, LiDAR-навигация, сухая и влажная уборка.', main:'assets/works/vacuum-main.jpg', specs:'assets/works/vacuum-specs.jpg', mainAlt:'3D-карточка Wildberries: робот-пылесос «Уборка без тебя» — главный слайд', specsAlt:'3D-карточка Wildberries: главное в цифрах о роботе-пылесосе — слайд характеристик'}
+  ];
+  var SLIDES = [];
+  CASES.forEach(function(c, ci){
+    SLIDES.push({case:ci, kind:'main', src:c.main, alt:c.mainAlt});
+    SLIDES.push({case:ci, kind:'specs', src:c.specs, alt:c.specsAlt});
+  });
+  var modal = document.getElementById('modal');
+  var mImg = document.getElementById('mImg');
+  var mTitle = document.getElementById('mTitle');
+  var mDesc = document.getElementById('mDesc');
+  var mMeta = document.getElementById('mMeta');
+  var mCount = document.getElementById('mCount');
+  var mClose = document.getElementById('mClose');
+  var mPrev = document.getElementById('mPrev');
+  var mNext = document.getElementById('mNext');
+  var mThumbMain = document.getElementById('mThumbMain');
+  var mThumbSpecs = document.getElementById('mThumbSpecs');
+  var mThumbMainImg = document.getElementById('mThumbMainImg');
+  var mThumbSpecsImg = document.getElementById('mThumbSpecsImg');
+  var cur = 0, lastFocus = null;
+
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function renderSlide(){
+    var s = SLIDES[cur], c = CASES[s.case];
+    mImg.src = s.src; mImg.alt = s.alt;
+    mTitle.textContent = c.title;
+    mDesc.textContent = c.desc;
+    mMeta.textContent = c.plat + ' · ' + c.style;
+    mCount.textContent = pad(cur + 1) + ' / ' + pad(SLIDES.length);
+    mThumbMainImg.src = c.main; mThumbSpecsImg.src = c.specs;
+    mThumbMain.setAttribute('aria-pressed', s.kind === 'main' ? 'true' : 'false');
+    mThumbSpecs.setAttribute('aria-pressed', s.kind === 'specs' ? 'true' : 'false');
+  }
+  function openModal(i){
+    lastFocus = document.activeElement;
+    cur = ((i % SLIDES.length) + SLIDES.length) % SLIDES.length;
+    renderSlide();
+    modal.hidden = false;
+    document.body.classList.add('lock');
+    requestAnimationFrame(function(){ modal.classList.add('open'); });
+    mClose.focus();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    document.body.classList.remove('lock');
+    window.setTimeout(function(){ modal.hidden = true; }, 220);
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function step(d){ cur = (cur + d + SLIDES.length) % SLIDES.length; renderSlide(); }
+
+  document.querySelectorAll('.case').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      openModal((parseInt(btn.getAttribute('data-case'), 10) || 0) * 2);
+    });
+  });
+  mClose.addEventListener('click', closeModal);
+  modal.querySelector('.modal-backdrop').addEventListener('click', closeModal);
+  mPrev.addEventListener('click', function(){ step(-1); });
+  mNext.addEventListener('click', function(){ step(1); });
+  mThumbMain.addEventListener('click', function(){ cur = SLIDES[cur].case * 2; renderSlide(); });
+  mThumbSpecs.addEventListener('click', function(){ cur = SLIDES[cur].case * 2 + 1; renderSlide(); });
+  document.addEventListener('keydown', function(e){
+    if(modal.hidden) return;
+    if(e.key === 'Escape'){ closeModal(); }
+    else if(e.key === 'ArrowLeft'){ step(-1); }
+    else if(e.key === 'ArrowRight'){ step(1); }
+    else if(e.key === 'Tab'){
+      var list = [];
+      modal.querySelectorAll('button').forEach(function(x){ if(x.offsetParent !== null) list.push(x); });
+      if(!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  if(!reduce && window.matchMedia('(hover: hover)').matches){
+    document.querySelectorAll('.case').forEach(function(card){
+      card.addEventListener('pointermove', function(e){
+        var r = card.getBoundingClientRect();
+        var rx = ((e.clientY - r.top) / r.height - .5) * -5;
+        var ry = ((e.clientX - r.left) / r.width - .5) * 5;
+        card.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-6px)';
+      });
+      card.addEventListener('pointerleave', function(){ card.style.transform = ''; });
+    });
+    document.querySelectorAll('.btn-magnet').forEach(function(b){
+      b.addEventListener('pointermove', function(e){
+        var r = b.getBoundingClientRect();
+        var x = ((e.clientX - r.left) / r.width - .5) * 12;
+        var y = ((e.clientY - r.top) / r.height - .5) * 8;
+        b.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      });
+      b.addEventListener('pointerleave', function(){ b.style.transform = ''; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
